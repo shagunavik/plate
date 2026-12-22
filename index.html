@@ -196,6 +196,13 @@ html,body{overflow:hidden}
 .side #wm,.side #wp{display:none}
 @media (prefers-reduced-motion:reduce){.gwv{animation:none}#gw{transition:none}}
 @media (prefers-reduced-motion:reduce){.side .tg{transition:none}}
+
+.bmiw{position:relative;padding:30px 0}
+.bmib{display:flex;height:14px;border-radius:7px;overflow:hidden}.bmib i{display:block;height:100%}
+.mk,.mk2{position:absolute;transform:translateX(-50%);text-align:center;font-size:12px;line-height:1.15;white-space:nowrap}
+.mk{top:0}.mk2{bottom:0;color:var(--muted)}
+.mk b,.mk2 b{display:block}.mk span,.mk2 span{display:block;font-size:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 </style>
 </head>
 <body>
@@ -274,7 +281,8 @@ function doGet(e) {
   return ContentService.createTextOutput(cb + &#x27;(&#x27; + JSON.stringify(out) + &#x27;)&#x27;)
     .setMimeType(ContentService.MimeType.JAVASCRIPT);
 }
-</textarea><button id='shCp' type='button' style='margin-top:6px'>Copy script</button></details></div><div class='card'><h2>Privacy lock</h2><p class='nt' id='pvS' style='margin:0 0 10px'></p><form id='pvf'><label for='pv1'>New passphrase (at least 8 characters)</label><input id='pv1' type='password' autocomplete='new-password' minlength='8'><label for='pv2'>Repeat passphrase</label><input id='pv2' type='password' autocomplete='new-password' minlength='8'><button class='primary' type='submit' id='pvB'>Turn on lock</button></form><div class='inl' style='margin-top:10px'><button id='pvLock' type='button'>Lock now</button><button id='pvOff' type='button'>Turn off lock</button></div><p class='nt' id='pvM' aria-live='polite'></p></div><div class='card'><h2>Backup</h2><p class='nt' style='margin:0 0 10px'>Save your records so you can keep them in Google Drive or move them to another phone.</p><div class='inl'><button id='bExp' type='button'>Save backup file</button><button id='bCopy' type='button'>Copy backup text</button></div><label for='bPw'>Backup passphrase (optional: encrypts the backup, and is needed to restore it)</label><input id='bPw' type='password' autocomplete='off'><label for='bTxt'>Backup text (copy it, or paste a backup here to restore)</label><textarea id='bTxt' rows='4' spellcheck='false' style='width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;padding:10px;font-size:13px'></textarea><div class='inl' style='margin-top:8px'><button id='bRes' type='button'>Restore from text</button><label class='filebtn'>Choose file<input id='bFile' type='file' accept='.json,application/json,text/plain' hidden></label></div><p class='nt' id='bMsg' aria-live='polite'></p></div></div>
+</textarea><button id='shCp' type='button' style='margin-top:6px'>Copy script</button></details></div><div class='card'><h2>Water reminders</h2><p class='nt' id='rmS' style='margin:0 0 10px'></p><form id='rmf'><label for='rmA'>First reminder</label><input id='rmA' type='time' value='08:00'><label for='rmB'>Last reminder</label><input id='rmB' type='time' value='20:00'><label for='rmE'>Remind me every</label><select id='rmE'><option value='1'>1 hour</option><option value='2'>2 hours</option><option value='3'>3 hours</option></select><button class='primary' type='submit' id='rmGo'>Turn on reminders</button></form><button id='rmOff' type='button' style='width:100%;margin-top:10px'>Turn off reminders</button><p class='nt' id='rmM' aria-live='polite'></p></div>
+<div class='card'><h2>Privacy lock</h2><p class='nt' id='pvS' style='margin:0 0 10px'></p><form id='pvf'><label for='pv1'>New passphrase (at least 8 characters)</label><input id='pv1' type='password' autocomplete='new-password' minlength='8'><label for='pv2'>Repeat passphrase</label><input id='pv2' type='password' autocomplete='new-password' minlength='8'><button class='primary' type='submit' id='pvB'>Turn on lock</button></form><div class='inl' style='margin-top:10px'><button id='pvLock' type='button'>Lock now</button><button id='pvOff' type='button'>Turn off lock</button></div><p class='nt' id='pvM' aria-live='polite'></p></div><div class='card'><h2>Backup</h2><p class='nt' style='margin:0 0 10px'>Save your records so you can keep them in Google Drive or move them to another phone.</p><div class='inl'><button id='bExp' type='button'>Save backup file</button><button id='bCopy' type='button'>Copy backup text</button></div><label for='bPw'>Backup passphrase (optional: encrypts the backup, and is needed to restore it)</label><input id='bPw' type='password' autocomplete='off'><label for='bTxt'>Backup text (copy it, or paste a backup here to restore)</label><textarea id='bTxt' rows='4' spellcheck='false' style='width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;padding:10px;font-size:13px'></textarea><div class='inl' style='margin-top:8px'><button id='bRes' type='button'>Restore from text</button><label class='filebtn'>Choose file<input id='bFile' type='file' accept='.json,application/json,text/plain' hidden></label></div><p class='nt' id='bMsg' aria-live='polite'></p></div></div>
 <div class='panel' id='pAct' hidden><div class='card'><h2>Physical activity</h2><p class='empty' id='aSub'></p><div class='bar'><i id='aBar' style='width:0'></i></div><div class='sum' id='aStats' style='margin-top:12px'></div></div><div class='card'><h2>Log activity</h2><form id='af'><label for='an'>Activity</label><select id='an'></select><label for='am'>Minutes</label><input id='am' type='number' min='1' max='600' required><button class='primary' type='submit'>Add activity</button></form><p class='empty' style='margin-top:10px;font-size:13px'>Calories burned are rough estimates from your weight and the activity. Your plan advises brisk walking (2 to 3 km an hour) every day. Burned calories are shown separately and do not change your food target.</p></div><div class='card'><h2 id='aT'>Today</h2><div id='aList'></div></div><div class='card'><h2>Daily goal</h2><form id='agf' class='inl'><input id='ag' type='number' min='5' max='600' aria-label='Daily activity goal in minutes'><button type='submit'>Save</button></form></div><div class='card'><h2>Last 7 days</h2><div id='aWeek'></div></div></div>
 <div class="chips" id="chips"></div>
 <form class="comp" id="comp"><input id="msg" autocomplete="off" placeholder="e.g. 2 roti, 1 cup dal, 100 g salad" aria-label="What did you eat" maxlength="300"><button type="submit">Add</button></form>
@@ -462,7 +470,7 @@ var state={v:2,goal:{kcal:1500,prot:60,fat:25,water:3000,oil:4},days:{},water:{}
 function load(){
   try{var r=localStorage.getItem(KEY);if(r){var s=JSON.parse(r);if(s&&s.days)state=s;}}catch(e){if(mem)state=mem;}
   if(!state.v){state.goal={kcal:1500,prot:60,fat:25,water:3000,oil:4};state.v=2;}
-  state.water=state.water||{};state.goal=state.goal||{};state.prof=state.prof||{name:'',age:35,sex:'Male',height:162,target:62};state.weights=state.weights||{'2026-12-16':70};state.custom=state.custom||[];state.act=state.act||{};state.actGoal=state.actGoal||30;state.ui=state.ui||{hc:false};
+  state.water=state.water||{};state.goal=state.goal||{};state.prof=state.prof||{name:'',age:35,sex:'Male',height:162,target:62};state.weights=state.weights||{'2026-12-16':70};state.custom=state.custom||[];state.act=state.act||{};state.actGoal=state.actGoal||30;state.ui=state.ui||{hc:false};state.rem=state.rem||{on:false,s:480,e:1200,every:2};
   var d={kcal:1500,prot:60,fat:25,water:3000,oil:4};for(var k in d)if(state.goal[k]==null)state.goal[k]=d[k];
 }
 var EKEY='plate:enc',ckey=null,csalt=null,wq=Promise.resolve();
@@ -594,7 +602,7 @@ function show(w){
   $('chat').hidden=w!=='chat';$('stage').hidden=w!=='chat';$('comp').hidden=w!=='chat';$('chips').hidden=w!=='chat';
   $('pGoal').hidden=w!=='goal';$('pDays').hidden=w!=='days';$('pFoods').hidden=w!=='foods';$('pMeals').hidden=w!=='meals';$('pAnalyse').hidden=w!=='analyse';$('pProfile').hidden=w!=='profile';$('pAct').hidden=w!=='act';
   document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===w);});document.body.className='t-'+w;
-  if(w==='chat')render();if(w==='meals')drawMeals();if(w==='analyse')drawAnalyse();if(w==='profile'){drawProfile();drawPrivacy();}if(w==='act')drawAct();
+  if(w==='chat')render();if(w==='meals')drawMeals();if(w==='analyse')drawAnalyse();if(w==='profile'){drawProfile();drawPrivacy();drawRem();}if(w==='act')drawAct();
 }
 $('prev').onclick=function(){var d=parseD(cur);d.setDate(d.getDate()-1);cur=iso(d);render();};
 $('next').onclick=function(){if(cur>=today)return;var d=parseD(cur);d.setDate(d.getDate()+1);cur=iso(d);render();};
@@ -603,6 +611,43 @@ $('wm').onclick=function(){state.water[cur]=Math.max(0,(state.water[cur]||0)-250
 $('bGoal').onclick=function(){var g=state.goal;$('gk').value=g.kcal;$('gp').value=g.prot;$('gfat').value=g.fat;$('gw').value=g.water;$('go').value=g.oil;show('goal');};
 $('gBack').onclick=$('dBack').onclick=$('fBack').onclick=function(){show('chat');};
 $('gf').addEventListener('submit',function(e){e.preventDefault();state.goal={kcal:Math.max(500,n($('gk').value)||1500),prot:n($('gp').value),fat:n($('gfat').value),water:n($('gw').value),oil:n($('go').value)};save();show('chat');});
+function hhmm(m){var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;}
+function tmin2(s){var a=String(s||'').split(':');return (+a[0]||0)*60+(+a[1]||0);}
+function remTimes(r){var out=[],t=r.s,n=0;while(t<=r.e&&n<24){out.push(t);t+=r.every*60;n++;}return out;}
+function remPlugin(){return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;}
+function remM(t){$('rmM').textContent=t;}
+function drawRem(){if(!state.rem)state.rem={on:false,s:480,e:1200,every:2};var r=state.rem,lp=remPlugin();$('rmA').value=hhmm(r.s);$('rmB').value=hhmm(r.e);$('rmE').value=String(r.every);
+  var how=lp?'These are real phone notifications and keep working when the app is closed.':('Notification' in window?'In a browser, reminders only appear while this page is open. Use the Android app for reminders when it is closed.':'Notifications are not available in this view.');
+  $('rmS').textContent=(r.on?'Reminders are on at '+remTimes(r).map(hhmm).join(', ')+'. ':'Reminders are off. ')+how;
+  $('rmGo').textContent=r.on?'Update reminders':'Turn on reminders';$('rmOff').hidden=!r.on;}
+async function remApply(on){
+  var r=state.rem,lp=remPlugin();
+  if(lp){
+    try{
+      if(on){var pm=await lp.requestPermissions();if(!pm||pm.display!=='granted'){remM('Notifications are blocked. Allow them for Plate in your phone settings, then try again.');return false;}
+        try{await lp.createChannel({id:'water',name:'Water reminders',description:'Reminders to drink water',importance:4,vibration:true});}catch(e){}}
+      var pd=await lp.getPending(),ids=((pd&&pd.notifications)||[]).filter(function(x){return x.id>=1000&&x.id<1100;}).map(function(x){return {id:x.id};});
+      if(ids.length)await lp.cancel({notifications:ids});
+      if(on){await lp.schedule({notifications:remTimes(r).map(function(m,i){return {id:1000+i,title:'Time to drink water \ud83d\udca7',body:'Have a glass of water, then tap the glass in Plate.',channelId:'water',schedule:{on:{hour:Math.floor(m/60),minute:m%60},allowWhileIdle:true}};})});}
+      return true;
+    }catch(e){remM('Could not set the reminders on this phone.');return false;}
+  }
+  if(!on)return true;
+  if(!('Notification' in window)){remM('Notifications are not available in this view.');return false;}
+  try{var pr=await Notification.requestPermission();if(pr!=='granted'){remM('Notifications are blocked in this browser.');return false;}}catch(e){remM('Notifications are not available in this view.');return false;}
+  return true;
+}
+$('rmf').addEventListener('submit',function(e){e.preventDefault();var s=tmin2($('rmA').value),en=tmin2($('rmB').value),ev=parseInt($('rmE').value,10)||2;
+  if(en<s){remM('The last reminder must be after the first one.');return;}
+  state.rem={on:true,s:s,e:en,every:ev};remM('Setting up...');
+  remApply(true).then(function(ok){if(ok){save();remM('Reminders set.');}else{state.rem.on=false;save();}drawRem();});});
+$('rmOff').onclick=function(){if(!state.rem)return;state.rem.on=false;save();remApply(false).then(function(){remM('Reminders turned off.');drawRem();});};
+var lastRem='';
+function remTick(){var r=state.rem;if(!r||!r.on||remPlugin()||!('Notification' in window)||Notification.permission!=='granted')return;
+  if((state.water[today]||0)>=state.goal.water)return;
+  var d=new Date(),m=d.getHours()*60+d.getMinutes(),key=iso(d)+' '+m;if(key===lastRem||remTimes(r).indexOf(m)<0)return;lastRem=key;
+  try{new Notification('Time to drink water \ud83d\udca7',{body:'Have a glass of water, then tap the glass in Plate.'});}catch(e){}}
+setInterval(remTick,20000);
 var aN=7;
 $('bHist').onclick=function(){drawDays();show('days');};
 $('hello').onclick=function(){show('profile');};
@@ -740,6 +785,23 @@ function drawAnalyse(){
   var days=[],i,d;for(i=aN-1;i>=0;i--){d=new Date();d.setDate(d.getDate()-i);days.push(iso(d));}
   var logged=days.filter(function(k){return day(k).length;}),L=logged.length;
   function card(t){var c=el('div','card');c.append(el('h2','',t));body.append(c);return c;}
+  var bh=state.prof.height,bw=curW(),cb=card('BMI');
+  if(!bh||!bw)cb.append(el('p','empty','Add your height in Profile and log your weight to see your BMI.'));
+  else{
+    var hm=bh/100,bv=bw/(hm*hm),tw=state.prof.target,bt=tw?tw/(hm*hm):0;
+    var bp=function(v){return Math.max(0,Math.min(100,(v-15)/25*100));};
+    var wr=el('div','bmiw'),br=el('div','bmib'),mk=el('div','mk');
+    [[3.5,'#4aa3ff'],[6.5,'#1f9d63'],[5,'#e09a1a'],[10,'#d8453b']].forEach(function(s){var sg=el('i','');sg.style.width=(s[0]/25*100)+'%';sg.style.background=s[1];br.append(sg);});
+    mk.style.left=bp(bv)+'%';mk.append(el('b','','You '+r1(bv)),el('span','','\u25bc'));wr.append(mk,br);
+    if(bt){var m2=el('div','mk2');m2.style.left=bp(bt)+'%';m2.append(el('span','','\u25b2'),el('b','','Target '+r1(bt)));wr.append(m2);}
+    cb.append(wr);
+    var lg2=el('div','legend');
+    [['Under 18.5','#4aa3ff'],['Normal 18.5 to 24.9','#1f9d63'],['Overweight 25 to 29.9','#e09a1a'],['Obese 30+','#d8453b']].forEach(function(x){var sp=el('span','');var dt=el('span','dot');dt.style.background=x[1];sp.append(dt,x[0]);lg2.append(sp);});
+    cb.append(lg2);
+    var lo=r1(18.5*hm*hm),hi=r1(24.9*hm*hm),btxt='Your BMI is '+r1(bv)+' ('+bmiCat(bv)+') at '+bw+' kg and '+bh+' cm. A healthy weight for your height is about '+lo+' to '+hi+' kg.';
+    if(bw>hi)btxt+=' You are '+r1(bw-hi)+' kg above the top of that range.';
+    cb.append(el('p','nt',btxt+' Many Indian guidelines treat a BMI of 23 or more as overweight.'));
+  }
   if(!L){card('Analysis').append(el('p','empty','Log some meals and your analysis will appear here.'));return;}
   var S={kcal:0,prot:0,carb:0,fat:0,oil:0,water:0},hit=0,byType={},flagged={};
   logged.forEach(function(k){var t=tot(k);S.kcal+=t.kcal;S.prot+=t.prot;S.carb+=t.carb;S.fat+=t.fat;S.oil+=t.oil;S.water+=state.water[k]||0;if(t.kcal<=g.kcal*1.05)hit++;
